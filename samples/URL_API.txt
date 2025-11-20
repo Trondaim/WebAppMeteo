@@ -13,8 +13,8 @@ Latitude : 46.16308             ## coordonnées de    ##
 Longitude : -1.15222            ## La Rochelle       ##
 Timezone : Europe/London
 Forecast days : 1 day
-Current Weather : Temperature (2 m), Weather code
+Current Weather : Temperature (2 m), Weather code, Is day or night  ##  'Is day or night' Ajouté après m'être rendu compte que les pictos weather_code existaient en version day et night   ##
 Temperature unit : Celsius °C
-https://api.open-meteo.com/v1/forecast?latitude=46.16308&longitude=-1.15222&models=meteofrance_seamless&current=temperature_2m,weather_code&timezone=Europe%2FLondon&forecast_days=1
+https://api.open-meteo.com/v1/forecast?latitude=46.16308&longitude=-1.15222&models=meteofrance_seamless&current=temperature_2m,weather_code,is_day&timezone=Europe%2FLondon&forecast_days=1
 
 Résultat du Json dans /samples/open-meteo-api-response-sample.json

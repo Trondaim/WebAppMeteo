@@ -1,7 +1,7 @@
 {
   "latitude": 46.16,
   "longitude": -1.1500006,
-  "generationtime_ms": 0.156641006469727,
+  "generationtime_ms": 0.119447708129883,
   "utc_offset_seconds": 0,
   "timezone": "Europe/London",
   "timezone_abbreviation": "GMT",
@@ -10,12 +10,14 @@
     "time": "iso8601",
     "interval": "seconds",
     "temperature_2m": "°C",
-    "weather_code": "wmo code"
+    "weather_code": "wmo code",
+    "is_day": ""
   },
   "current": {
-    "time": "2025-11-20T15:45",
+    "time": "2025-11-20T16:15",
     "interval": 900,
-    "temperature_2m": 7.2,
-    "weather_code": 1
+    "temperature_2m": 6.7,
+    "weather_code": 0,
+    "is_day": 1
   }
 }

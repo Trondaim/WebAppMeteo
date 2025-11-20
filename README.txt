@@ -36,8 +36,17 @@ goecoding.api.open-meteo
 Une simple inteface html/css avec un JavaScript suffiront pour afficher sur la webview, mais il faudra 
 que chaque ville est son propre site et son propre config.json.
 
+## Structure des Json
+• Le Json du current weather généré (Voir \samples\open-meteo-api-response-sample.json) 
+contient l'objet 'current', lequel contient la propriété weather_code définie sur 1
+Dans la doc de l'API, ils expliquent que c'est le code du temps, donc pluvieux, ensoleillé 
+etc. et qu'il faut se rendre sur 'WMO weather interpretation codes' pour interpréter. En 
+cherchant je suis tombé sur cette page : 'https://gist.github.com/stellasphere/9490c195ed2b53c707087c8c2db4ec0c' 
+qui propose de faire correspondre les weather_code à des pictos ^^ cool !
+==> J'ai créé un fichier 'weather_code_pictos.json' dans public, ça pourra servir
+
 ## Mode d'emploi
-Je ne sais pas encore ! ^^
+Entrer le nom de la ville dans le fichier 'config.json'
 
 ## Améliorations
 • Entrer le nom de la ville dans un fichier JSON n'est pas très ergonomique pour l'utilisateur, 

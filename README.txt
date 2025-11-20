@@ -32,6 +32,10 @@ la suite :
 api.open-meteo
 goecoding.api.open-meteo
 
+## Architecture
+Une simple inteface html/css avec un JavaScript suffiront pour afficher sur la webview, mais il faudra 
+que chaque ville est son propre site et son propre config.json.
+
 ## Mode d'emploi
 Je ne sais pas encore ! ^^
 
@@ -40,3 +44,5 @@ Je ne sais pas encore ! ^^
 surtout si l'opération n'est pas exécutée par un informaticien --> Prévoir une interface pour 
 rentrer le nom de la ville, et valider son choix pour générer automatiquement le JSON qu'il 
 nous faut
+• On peut imaginer un seul site et plusieurs config.json, avec réécriture de l'URL en fonction de 
+la ville et récupération des données correspondantes

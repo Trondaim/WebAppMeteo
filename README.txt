@@ -15,5 +15,28 @@ et les données ad hoc
 • Les données doivent être ensuite récupérées par l'interface pour en conditionner l'affichage, avec 
 une mise à jour toute les heures
 
+## Choix de l'API
+• J'ai trouvé l'API Open-Meteo, mais elle se configure avec 'latitude' et 'longitude' et non avec 
+le nom de la ville. Trop complexe pour l'utilisateur, donc il faudra récupérer automatiquement 
+'latitude' et 'longitude' en fonction du nom de la ville (problèmes avec omonymes ? créer un 
+système pour consolider l'info de l'utilisateur)
+En intercallant une API de récupération des coordonnées entre les deux, cela devrait être possible :
+'ville' → 'coordonnées' → 'météo'
+En cherchant mieux, j'ai vu que open-meteo fait également une API de geocoding donc ça va être ok 
+normalement
+• J'ai trouvé d'autres API qui permettent d'entrer directement le nom de la ville, mais elles ne sont 
+pas OpenSource et nécessite une clé : OpenWeatherMap, WeatherAPI.com,
+
+==> Pour l'instant mon choix se porte sur la première solution avec deux API open source à 
+la suite : 
+api.open-meteo
+goecoding.api.open-meteo
+
 ## Mode d'emploi
 Je ne sais pas encore ! ^^
+
+## Améliorations
+• Entrer le nom de la ville dans un fichier JSON n'est pas très ergonomique pour l'utilisateur, 
+surtout si l'opération n'est pas exécutée par un informaticien --> Prévoir une interface pour 
+rentrer le nom de la ville, et valider son choix pour générer automatiquement le JSON qu'il 
+nous faut

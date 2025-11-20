@@ -46,7 +46,15 @@ qui propose de faire correspondre les weather_code à des pictos ^^ cool !
 ==> J'ai créé un fichier 'weather_code_pictos.json' dans public, ça pourra servir
 
 ## Mode d'emploi
-Entrer le nom de la ville dans le fichier 'config.json'
+Entrer le nom de la ville dans le fichier 'config.json' :
+{
+  "ville": "Votre_ville"
+}
+
+EXEMPLE : 
+{
+  "ville": "La Rochelle"
+}
 
 ## Améliorations
 • Entrer le nom de la ville dans un fichier JSON n'est pas très ergonomique pour l'utilisateur, 

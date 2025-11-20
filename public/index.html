@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Météo – Information voyageurs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="screen">
+    <header class="header">
+      <div class="header-title">Météo</div>
+      <div class="header-city" id="city-name">–</div>
+    </header>
+    <section class="content">
+      <div class="temperature" id="temperature">--°C</div>
+      <div class="details">
+        <div class="detail-item">
+          <span class="label">Vent</span>
+          <span class="value" id="wind">-- km/h</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Dernière mise à jour</span>
+          <span class="value" id="last-update">--:--</span>
+        </div>
+      </div>
+      <div class="status" id="status">Initialisation…</div>
+    </section>
+    <footer class="footer">
+      <span>Informations fournies à titre indicatif</span>
+    </footer>
+  </main>
+  <script src="meteo.js"></script>
+</body>
+</html>

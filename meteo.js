@@ -1,103 +1,99 @@
-const cityEl = document.getElementById("city-name");
+// Sélecteurs liés à ton HTML actuel
+const cityNameEl = document.getElementById("city-name");
 const tempEl = document.getElementById("temperature");
-const windEl = document.getElementById("wind");
-const lastUpdateEl = document.getElementById("last-update");
-const statusEl = document.getElementById("status");
+const iconEl = document.querySelector(".icon");
+const footerTextEl = document.querySelector(".footer span");
 
+// Charge la configuration (ville uniquement)
 async function loadConfig() {
   const res = await fetch("config.json", { cache: "no-cache" });
-  if (!res.ok) {
-    throw new Error("Impossible de charger le fichier de configuration (config.json)");
-  }
-  return res.json();
+  if (!res.ok) throw new Error();
+  return res.json(); // { city: "Niort" }
 }
 
-async function geocodeCity(city, country) {
+// Appel API de géocodage Open-Meteo (ville → lat/lon)
+async function geocodeCity(city) {
   const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
   url.searchParams.set("name", city);
-  if (country) url.searchParams.set("country", country);
   url.searchParams.set("count", "1");
 
   const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error("Erreur lors de la récupération des coordonnées");
-  }
+  if (!res.ok) throw new Error();
 
   const data = await res.json();
-  if (!data.results || data.results.length === 0) {
-    throw new Error(`Ville introuvable : ${city}`);
-  }
+  if (!data.results || data.results.length === 0) throw new Error();
 
-  const { latitude, longitude, name, country_code, timezone } = data.results[0];
-  return { latitude, longitude, displayName: name, countryCode: country_code, timezone };
+  const { latitude, longitude, name } = data.results[0];
+  return { latitude, longitude, name };
 }
 
+// Appel API météo Open-Meteo (température + weather_code + is_day)
 async function fetchWeather(latitude, longitude) {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.searchParams.set("latitude", latitude);
   url.searchParams.set("longitude", longitude);
-  url.searchParams.set("current", "temperature_2m,wind_speed_10m");
+  url.searchParams.set("current", "temperature_2m,weather_code,is_day");
 
   const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error("Erreur lors de la récupération des données météo");
-  }
+  if (!res.ok) throw new Error();
 
   const data = await res.json();
-  return data.current;
+  if (!data.current) throw new Error();
+
+  const { temperature_2m, weather_code, is_day } = data.current;
+  return { temperature_2m, weather_code, is_day };
 }
 
-function formatTime(date) {
-  return date.toLocaleTimeString("fr-FR", {
-    hour: "2-digit",
-    minute: "2-digit"
-  });
+// Mappe weather_code Open-Meteo → icônes OpenWeather
+function mapWeatherCodeToIconId(code, isDay) {
+  const suffix = isDay ? "d" : "n";
+
+  if (code === 0) return "01" + suffix;
+  if (code === 1 || code === 2) return "02" + suffix;
+  if (code === 3) return "03" + suffix;
+  if (code === 45 || code === 48) return "50" + suffix;
+
+  if (code >= 51 && code <= 57) return "09" + suffix;
+  if ((code >= 61 && code <= 65) || (code >= 80 && code <= 82)) return "10" + suffix;
+  if (code >= 71 && code <= 77) return "13" + suffix;
+  if (code >= 95 && code <= 99) return "11" + suffix;
+
+  return "02" + suffix; // fallback silencieux
 }
 
-async function updateWeatherOnce() {
+// Met à jour le DOM
+function updateUI(cityLabel, temperature, weatherCode, isDay) {
+  cityNameEl.textContent = cityLabel;
+
+  tempEl.textContent = `${Math.round(temperature)}°C`;
+
+  const iconId = mapWeatherCodeToIconId(weatherCode, isDay);
+  iconEl.src = `https://openweathermap.org/img/wn/${iconId}@4x.png`;
+
+  footerTextEl.textContent = `La ville de ${cityLabel} vous souhaite une belle journée !`;
+}
+
+// Gestion de la météo
+async function updateWeather() {
   try {
-    statusEl.textContent = "Mise à jour des données météo…";
-
     const config = await loadConfig();
-    const { city, country, refreshIntervalMinutes } = config;
+    const cityFromConfig = config.city;
 
-    cityEl.textContent = city;
+    const { latitude, longitude, name } = await geocodeCity(cityFromConfig);
+    const { temperature_2m, weather_code, is_day } = await fetchWeather(latitude, longitude);
 
-    const geo = await geocodeCity(city, country);
-    cityEl.textContent = `${geo.displayName} (${geo.countryCode})`;
-
-    const current = await fetchWeather(geo.latitude, geo.longitude);
-
-    const temperature = current.temperature_2m;
-    const windSpeed = current.wind_speed_10m;
-
-    tempEl.textContent = `${Math.round(temperature)}°C`;
-    windEl.textContent = `${Math.round(windSpeed)} km/h`;
-    lastUpdateEl.textContent = formatTime(new Date());
-    statusEl.textContent = "Données mises à jour.";
-  } catch (err) {
-    console.error(err);
-    statusEl.textContent = err.message || "Erreur lors de la récupération des données.";
+    updateUI(name, temperature_2m, weather_code, is_day);
+  } catch {
+    // Si le code plante
     tempEl.textContent = "--°C";
-    windEl.textContent = "-- km/h";
+    iconEl.src = "https://openweathermap.org/img/wn/02n@4x.png";
   }
 }
 
+// Init + rafraîchissement automatique
 async function init() {
-  // Premier chargement
-  await updateWeatherOnce();
-
-  // Relire la config pour connaître l’intervalle
-  try {
-    const config = await loadConfig();
-    const minutes = Number(config.refreshIntervalMinutes) || 60;
-    const intervalMs = minutes * 60 * 1000;
-
-    setInterval(updateWeatherOnce, intervalMs);
-  } catch (err) {
-    console.error("Erreur de configuration, utilisation de l’intervalle par défaut (60 min)", err);
-    setInterval(updateWeatherOnce, 60 * 60 * 1000);
-  }
+  await updateWeather();
+  setInterval(updateWeather, 60 * 60 * 1000); // toutes les heures
 }
 
 init();
